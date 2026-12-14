@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Nexo | Jogos Independentes</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #131823;
+      --border: #1f293d;
+      --primary: #00e5ff;
+      --secondary: #7c4dff;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111827 0%, #0b0e14 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #05080f;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .game-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .game-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .status {
+      background: rgba(124, 77, 255, 0.2);
+      color: #b388ff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .game-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .apk-note {
+      background: rgba(255, 193, 7, 0.08);
+      border: 1px solid rgba(255, 193, 7, 0.3);
+      color: #ffd54f;
+      font-size: 0.82rem;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .rule-item {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rule-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .rule-item h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .rule-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .social-btn {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 10px;
+      background: #1a2233;
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 30px;
+      padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Studio Nexo</div>
+    <div class="tagline">Jogos independentes criados do zero com a comunidade</div>
+    <nav>
+      <a href="#jogos">Nossos Jogos</a>
+      <a href="#regras">Regras do Estúdio</a>
+      <a href="#comunidade">Comunidade</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Estúdio Indie • Feito na Godot</span>
+      <h1>Bem-vindo à Studio Nexo</h1>
+      <p>Criamos experiências únicas passo a passo. Baixe nossas versões Beta gratuitas para Android, acompanhe a evolução nos vídeos e ajude a moldar os próximos jogos.</p>
+      <a href="#jogos" class="btn">Ver Jogos Disponíveis</a>
+    </section>
+
+    <h2 id="jogos" class="section-title">Nossos Jogos</h2>
+    <div class="card">
+      <div class="game-header">
+        <span class="game-title">Forja do Mundo</span>
+        <span class="status">Em Desenvolvimento • Beta 0.0</span>
+      </div>
+      <p class="game-desc">
+        Crie e molde seu próprio mundo em pixel art! Comece em um oceano infinito, adicione terras, areia e grama, e acompanhe a evolução do planeta a cada nova atualização.
+      </p>
+      <div class="apk-note">
+        <strong>Aviso de Instalação (Android):</strong> Como nossos jogos são distribuídos diretamente por aqui em formato <strong>APK</strong>, seu celular pode pedir permissão para <em>"Instalar apps de fontes desconhecidas"</em>. Isso é normal para jogos fora da Play Store.
+      </div>
+      <!-- Substitua o # abaixo pelo link do Google Drive ou Itch.io quando o APK estiver pronto -->
+      <a href="#" class="btn" onclick="alert('Em breve! A Beta 0.0 está sendo finalizada na Godot.'); return false;">Baixar APK (Em Breve)</a>
+    </div>
+
+    <h2 id="regras" class="section-title">Regras & Diretrizes da Studio Nexo</h2>
+    <div class="card">
+      <div class="rule-item">
+        <h3>1. Desenvolvimento Independente</h3>
+        <p>Todos os jogos da Studio Nexo são criados do zero de forma independente na engine Godot. Os lançamentos iniciais são distribuídos diretamente por este site em formato APK.</p>
+      </div>
+      <div class="rule-item">
+        <h3>2. Evolução Beta a Beta</h3>
+        <p>Nossos primeiros jogos são gratuitos e lançados em fase Beta. Cada nova versão traz melhorias, correções e ideias sugeridas pela comunidade que acompanha o projeto.</p>
+      </div>
+      <div class="rule-item">
+        <h3>3. Financiamento pelo Conteúdo</h3>
+        <p>Durante a fase gratuita, o estúdio é mantido através da criação de vídeos na internet. Assistir, curtir, comentar e compartilhar nossos vídeos apoia diretamente o desenvolvimento.</p>
+      </div>
+      <div class="rule-item">
+        <h3>4. Futuro e Novos Projetos</h3>
+        <p>Os recursos conquistados com o crescimento do estúdio serão reinvestidos para aprimorar os jogos atuais e produzir títulos maiores, mais completos e pagos no futuro.</p>
+      </div>
+      <div class="rule-item">
+        <h3>5. Uso Pessoal e Direitos</h3>
+        <p>Os arquivos baixados aqui são gratuitos para jogar. Não é permitido vender, modificar ou republicar nossos APKs como se fossem de outra autoria.</p>
+      </div>
+    </div>
+
+    <h2 id="comunidade" class="section-title">Acompanhe e Dê Ideias</h2>
+    <div class="card">
+      <p class="game-desc">Quer sugerir o que deve entrar na próxima atualização ou acompanhar os bastidores da criação dos jogos? Siga a Studio Nexo nas redes:</p>
+      <div class="socials">
+        <!-- Troque os # pelos links dos seus perfis -->
+        <a href="#" class="social-btn">TikTok</a>
+        <a href="#" class="social-btn">Kwai</a>
+        <a href="#" class="social-btn">YouTube</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Studio Nexo. Todos os direitos reservados.</p>
+    <p>Desenvolvido de forma independente.</p>
+  </footer>
+
+</body>
+</html>
